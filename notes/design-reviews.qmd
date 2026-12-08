@@ -1,0 +1,142 @@
+# Some notes on design reviews
+
+Design reviews, for better or worse, are an essential part of building a rocket engine and you will encounter them anywhere you go in the aerospace industry. Their primary function is to allow oversight on the system's design and give authorization to proceed. Often they are tied to payment milestones and at the very least required by company management.
+
+Each company or organization has its own conventions on what makes for a good design review and may or may not enforce rules to maintain compliance with Quality Management Systems or similar. At the end of the day, all design review share a set of common elements and they all serve the same ultimate purpose: to review the current maturity of a design and intervene, when necessary, to provide feedback or make course corrections. The goal is use that feedback to catch mistakes, errors, and inefficiencies early in the process before they become more costly.
+
+Design reviews for collegiate teams are therefore quintessential activities. They provide opportunities to share progress with stakeholders, obtain authorization from faculty and school administration to proceed, and to get feedback from mentors and members of industry. An obvious question is 'when do I hold a design review?' or 'how do I know when I am ready for a design review?'
+
+## When to hold a design review
+
+In the 'real world,' it is obvious when you need a design review - usually because your contract or customers says as much. But for a collegiate team, that might not be the case.
+
+There exists several different types of design reviews, each appropriate for different maturity levels. For collegiate teams where system complexity is relatively low, there are four basic reviews which you should probably consider using. These are listed below, in the sequence they should be held.
+
+1. Systems Requirements Review (SRR)
+2. Conceptual Design Review (CoDR)
+3. Preliminary Design Review (PDR)
+4. Critical Design Review (CDR)
+
+The cadence of design reviews is set by maturity level rather than by fixed time intervals. The descriptions of each review are provided in the following subsections and you should be able to get a sense of commensurate maturity level for each review. The bottom line is that it depends on particular system, the team members, and the particular exit criteria.
+
+As a point of advice: it is always worthwhile to hold a review sooner than you think you are ready for. My reasons for this include:
+
+- Identifies gaps in knowledge - it's okay if you don't fully understand an aspect about your system; the review will help clarify where those gaps are and which you should prioritize.
+- Keeps up the development pace - constantly pushing back a design review bogs down progress and makes you feel like you are spinning your wheels.
+- You probably won't make as great of use of the extra time as you think - you always think 'if I just had one more week...', in my experience, that extra week is never as productive as I thought it would be.
+
+### Systems Requirements Review
+
+The SRR is the first and arguably most important review. This is where you formalize the system requirements that you are designing to and correspondingly it establishes the scope of work that your project takes on. A systems requirements review is essentially an "authorization to proceed" with a given design framework.
+
+For a rocket engine, the SRR covers the the performance, interface, quality, and other requirements which define the solution space you are confined to. The purpose is to 'write in stone' the contract under which you will develop your rocket engine. If your rocket engine design does not satisfy even a single one of those requirements, then your design fails.
+
+### Conceptual Design Review
+
+The CoDR is the first proper design review where the rocket engine begins to take shape. The goal is ultimately to present the 'baseline architecture' and discuss the aspects which are most crucial to get right on the design. A CoDR should focus on presenting trade studies of the baseline and what you traded it against along with the figures of merit your study considered.
+
+It is possible (even probable) that the final design will be very different than the CoDR. Because it is the first step in realizing a design solution, it is important to be thorough with the trade studies so that the audience can understand what options you considered but ultimately rejected. This review is the best opportunity to make course corrections.
+
+### Preliminary Design Review
+
+The PDR is where formal analysis starts to take shape. You may not have all the questions answered, but you at least know roughly how big something will be and how to make it.
+
+With a successful PDR, you should be able to make prototypes of the major elements following the review. I.e., you should present a 'complete' design of the major elements (such as thrust chamber, pumps, etc.). In this context, 'complete' does not mean it will function perfectly or meet all its requirements, but rather that the design can be manufactured and tested.
+
+Usually, some amount of testing is necessary to advance beyond this maturity level.
+
+### Critical Design Review
+
+The CDR is the final maturity level ahead of full system production and qualification. At this point, drawings should exist for 80% or more of the components and all analysis should be completed. From here, the 'flight design' would be built and qualified.
+
+### Other reviews
+
+Beyond design reviews, there exist 'readiness reviews' which are presented later in the program ahead of major operational milestones. Some of these readiness reviews include:
+
+- Manufacturing Readiness Review (MRR)
+- Test Readiness Reivew (TRR)
+- Flight Readiness Review (FRR)
+
+These are not essential for a collegiate rocket team necessarily.
+
+## Preparing for a design review
+
+The key to a successful (and productive) review is good preparation. Bad reviews happen when either the presenters were not ready or when the audience was not prepared. It is self-evident when the presenters are not ready, but unless the audience is adequately prepared, even the best presentation will fail to gather useful feedback.
+
+It is difficult for an audience member to provide feedback after entering a design review blind without any prior context. It is *essential* to provide briefing materials ahead of the review. (Two business days is a common courtesy.) This serves two purposes:
+
+1. Ensures the audience have the necessary context and awareness of the design to have a productive discussion during the presentation.
+2. Allows time for the presenters to catch typos, mistakes, or other errors before the presentation.
+
+Therefore, when preparing for a design review, it is important to treat the 2-day advance notice as your final deadline, rather than the day of the presentation.
+
+The briefing materials should contain, at minimum, the following:
+
+1. Agenda: a list of topics (two levels deep) that will be presented along with the presenter and allocated duration
+2. Exit criteria: a pre-determined rubric describing the topics that must be discussed to complete the review
+3. Presentation content: the slides and other artifacts that will be presented day-of
+
+The agenda provides a high-level glimpse of the content that will be presented. The exit criteria is the set of requirements that
+
+### Exit criteria
+
+Defining good exit criteria is essential to a good design review. Ideally you should define the exit criteria far in advance of the review; imagine if your professor gave you all the questions that would be on your final exam but at the beginning of the semester - you would be able to spend the whole term researching, learning, and preparing for the exam and would (hopefully) ace it.
+
+The exit criteria serve as a rubric or set of requirements you must satisfy to consider the design review complete and successful. Exit criteria are usually developed and negotiated with your customer or management. Your faculty may have certain requirements to demonstrate maturity in specific topics before you are able to proceed further and these exit criteria are the tools to define those constraints.
+
+Exit criteria should be a list of statements that can be checked for completion. In fact, providing them to the audience as a checklist allows the audience to follow along and keep track of your progress as your present. The statements should be simple and obvious to evaulate.
+
+The following table provides an example set of exit criteria for a conceptual design review of an engine project. You shouldn't literally copy these; I am simply providing them as a point of reference.
+
+| \# | | Topic |
+| - | - | -------------- |
+| 1. | | **Present systems engineer, program management & maintenance.** |
+| | 1.1. | Present the integrated master schedule. |
+| | 1.2. | Present near term technical goals and risk reduction activities. |
+| | 1.3. | Present technical and program risks and their exposure. |
+| | 1.4. | Identify what hertiage can or will be leveraged for the engine subsystems. |
+| | 1.5. | Present interface controls management approach. |
+| | 1.6. | Present changes since the most recent design review. |
+| 2. | | **Present the engine layout and design point** |
+| | 2.1. | Present the initial power balance for the 100% throttle state point and runbox. |
+| | 2.2. | Present the conceptual layout of the engine, including thrust chamber assembly, powerpack, major fluid systems, and gimbal mechanism. |
+| | 2.3. | Present the preliminary P&ID and instrumentation list. |
+| 3. | | **Present the conceptual design of major engine components, including:** trade study candidates, baseline architecture & maturity, materials & manufacturing plan, component function and theory of operation, mechanical design, remaining unknowns and technical risk. |
+| | 3.1. | Regenerative cooling system & throat film cooling. |
+| | 3.2. | Thrust chamber. |
+| | 3.3. | Nozzle extension. |
+| | 3.4. | Main injector. |
+| | 3.5. | Main control valves. |
+| | 3.6. | Isolation valves. |
+| | 3.7. | Electric pump-motor assemblies. |
+| 4. | | **Present electrical systems, avionics, and thermal control systems.** |
+| | 4.1. | Provide a list of electrically actuated valves and components. |
+| | 4.2. | Provide a list of instrumentation and sensors. |
+| | 4.3. | Present conceptual power electronics and thermal control system. |
+| 5. | | **Present engine test plan.** |
+| | 5.1. | Present candidate test facilities and capabilities. |
+| | 5.2. | Present engien development and maturation plan. |
+
+## Conducting a design review
+
+Design review presentations don't have to be huge, all-day-long ordeals. Pre-briefing and keeping a narrow scope allows you and the audience to focus on the matter at hand and really dig in. An entire engine CoDR can be presented in under 3 hours if you are well organized.
+
+To aid in the organization, consider the following:
+
+- At the start of the review, announce the purpose and agenda, introduce the design team, and declare the 'rules of engagement' (e.g., assumptions everyone must accept to proceed and methods/procedures to provide feedback and declare actions).
+- Assign the 'chairperson' of the review - the person responsible for assigning action items and giving final approval of closure (this person is usually a faculty member or advisor).
+- Identify the note-taker and ensure someone else takes notes while they might present.
+
+While presenting, encourage audience members to interrupt and ask 'dumb' questions. Record every question asked along with each response in a set of notes available to the whole design team. The notes should be organized by section/topic, person who asked, question, and response.
+
+As you go along, keep a track of every action. Any audience member should be able to declare an action item, but that does not necessarily mean every action must be investigated prior to completing the review. The actions are a list of open items/questions that are either a Constraint to Closure (CTC) or recommendation. Only the chairperson may declare an action is a CTC, which means that it must be addressed before the review can be considered complete.
+
+End the presentation by going line-by-line through the action items and declare CTCs appropriately. It is important to leave enough time and do this during the review in order to capture all pertinent feedback from the audience.
+
+## Final remarks on design reviews
+
+In summary, design reviews are useful tools to aid the development of rocket engines and are often necessary to gain the required approvals from your school faculty and administration.
+
+Focusing on having clear and concise exit criteria and adequately preparing your audience ahead of time are the keys to successful reviews.
+
+Ideally, every component, subsystem, and assembly have their own cadence of design reviews. This may be impractical based on personnel and other resources, but it should be encouraged where possible.

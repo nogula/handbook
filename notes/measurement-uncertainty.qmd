@@ -1,0 +1,141 @@
+# Measurement uncertainty
+
+Consider a scenario that comes up on almost every collegiate propulsion team. You just finished waterflow testing the RP-1 fuel orifices on your igniter using two pressure transducers (one upstream of the orifices and one reading ambient) and a bucket on a scale to measure mass flow rate. Back at your desk, you fit a curve to your data in a spreadsheet, compute 95 percent confidence bounds from the scatter of your runs, and get a tidy $\pm 4.5\%$. Meanwhile, somewhere in your team's wiki, a previous member wrote down that the waterflow stand has an accuracy of '$\pm 10\%$,' though nobody knows where that number came from. Because your data points cluster tightly along the theoretical trend, you toss out the $\pm 10\%$ figure and report $\pm 5\%$ on your design review plot.
+
+There are two separate problems hiding in that story, and both show up constantly in undergraduate test reports.
+
+First, an unsubstantiated '$\pm 10\%$' stand accuracy that nobody ever calculated from sensor datasheets is just a wild guess passed down as tribal knowledge. Guessing an error bar is not engineering.[If nobody can point to the math behind a '$\pm 10\%$' accuracy claim, it is a guess - not a spec. You have no idea whether the real number is $\pm 2\%$ or $\pm 25\%$.]{.aside}
+
+Second, replacing a guessed stand accuracy with a tight $\pm 4.5\%$ band from your regression does not fix the problem, because that band only measures your **experimental repeatability**, not your **measurement uncertainty**. Tightly clustered points tell you that your rig behaved consistently from run to run. They do *not* tell you that your instruments were accurate or that your average is close to the true value. You can have beautiful, low-scatter data sitting right on top of a theoretical curve and still be systematically off by ten percent if your pressure transducer or scale is biased.[A tightly grouped cluster of wrong numbers is still wrong. You cannot make instrument error disappear by taking more data points or running a fancier regression.]{.aside}
+
+Separating measurement uncertainty from experimental repeatability applies to every test you will ever run - waterflow, cold-flow, thrust measurement, or hot fire. You do not need a formal statistics class to do it well; if you are comfortable with averages, standard deviations, and basic algebra, you already have the tools.
+
+## Measurement uncertainty versus experimental repeatability
+
+When you put error bars on experimental data, you are actually answering two different questions.
+
+**Measurement uncertainty** is essentially the *accuracy* of your measurement system. When an engineer reports a measurement uncertainty of $\pm 5\%$ at a 95 percent confidence interval, they are saying that - assuming normally distributed errors - you can be 95 percent confident the true value lies within $\pm 5\%$ of the measured value. This uncertainty comes from your sensors (pressure transducers, scales, load cells, timers), calibration offsets, data acquisition resolution, and unmodeled biases in your test setup. Repeating the test ten more times will *not* make a miscalibrated pressure transducer read accurately.[Think of a bathroom scale that is zeroed five pounds high. Stepping on it ten times in a row gives you extraordinary repeatability and the wrong weight every single time.]{.aside}
+
+**Experimental repeatability** is a different animal altogether. To see why, try a thought experiment: suppose your instrumentation were *perfect* - 100 percent accurate, zero noise, always reporting the exact physical truth. Even with perfect sensors, if you ran the exact same test twice in a row under the same nominal conditions, you still would not record identical numbers.
+
+Why? Because there are always unaccounted-for physical variables influencing the system dynamics that you do not have sensors to track: slight differences in how quickly a valve opens and closes from run to run, small temperature drifts in the water tank over the course of an afternoon, subtle changes in acoustic and water-hammer behavior, stray air bubbles, or timing jitter. Because you cannot measure every one of those effects, you run the same test repeatedly to find an average value and quantify the spread across runs.
+
+That is where standard deviation, standard error, and the Student's $t$-distribution (or a regression confidence interval across multiple pressures) come in. For $N$ identical runs with sample standard deviation $s$, the random uncertainty of the mean shrinks as $s / \sqrt{N}$, and multiplying by the appropriate $t$-value gives a 95 percent confidence interval on your average.[^t-note] That interval captures your **test repeatability** - and only your test repeatability.
+
+[^t-note]: For a small number of runs, the $t$-value is larger than the familiar 1.96 from a normal distribution because $s$ is itself an estimate from a small sample. For $N = 5$ runs (4 degrees of freedom), $t \approx 2.78$ for a 95 percent confidence interval; by $N = 15$, it drops to about 2.14. Linearizing a power curve with $\ln(\dot{m})$ versus $\ln(\Delta P)$ and computing regression confidence bounds does the exact same thing across multiple pressure points: it quantifies the random scatter around the fitted curve.
+
+The punchline is simple: **tight repeatability never overrides instrument uncertainty.** Your final reported uncertainty has to combine *both* your instrument measurement uncertainty and your experimental repeatability.
+
+## Estimating instrument uncertainty
+
+Never accept a ballpark '$\pm 10\%$' stand accuracy at face value if nobody actually did the math to get it. Pulling the datasheets for your pressure transducers and scale takes ten minutes, and turning a guess into a real calculation is the difference between hand-waving and engineering. Half the time you will find your instrumentation is actually far better than the folklore claimed; the other half of the time you will catch a single oversized sensor that is quietly wrecking your accuracy.
+
+### Root-sum-of-squares and the datasheet trap
+
+To combine independent error sources, engineers use the **root-sum-of-squares** method rather than simple linear addition:[^formal-guides]
+
+$$u_{\text{tot}} = \sqrt{\sum_i u_i^2}$$
+
+Why square the terms and take the square root instead of adding them linearly? Simple addition assumes every single error source hits its worst-case maximum in the exact same direction on the exact same run. For independent errors, that is exceedingly unlikely; root-sum-of-squares gives a realistic combined uncertainty. It also shows why the largest error source dominates: a tiny error squared barely changes the total next to a large error squared.
+
+[^formal-guides]: For more rigorous analytical and computational treatments - including correlated variables, non-normal distributions, and Monte Carlo propagation - see the international *Guide to the Expression of Uncertainty in Measurement* (commonly called the 'GUM', [BIPM JCGM 100:2008](https://www.bipm.org/en/committees/jc/jcgm/publications)) or the National Institute of Standards and Technology's *Simple Guide for Evaluating and Expressing the Uncertainty of NIST Measurement Results* ([NIST Technical Note 1900](https://nvlpubs.nist.gov/nistpubs/TechnicalNotes/NIST.TN.1900.pdf)).
+
+Be careful, though: **do not blindly plug raw headline percentages off sensor datasheets into that formula.** It is tempting to look at two pressure transducers rated at '$\pm 0.5\%$' and a scale rated at '$\pm 0.02\%$' and write $\sqrt{0.5^2 + 0.5^2 + 0.02^2} \approx 0.7\%$. That shortcut only works if every datasheet spec is a *percentage of reading*, every sensor enters your final formula linearly, and you haven't left out other measured inputs like catch time.
+
+In real propulsion test rigs, that shortcut can be off by a factor of five or more for a single reason: almost every industrial pressure transducer specifies accuracy as a percentage of **full scale**, not percentage of reading.[^full-scale-trap] If you borrow a 500 psi transducer to measure a 50 psi waterflow test, $\pm 0.5\%$ of full scale is $\pm 2.5$ psi - which is a **$\pm 5\%$** error on your 50 psi reading, ten times larger than the headline datasheet number. Always convert full-scale percentages into actual physical units (like psi or grams) before you propagate anything.
+
+[^full-scale-trap]: Check whether your datasheet's accuracy figure bundles nonlinearity, hysteresis, and non-repeatability together (often called 'combined accuracy' or 'static error band'). Also record the ambient zero reading before flowing so you can subtract out any zero offset, and watch for plumbing losses if your upstream pressure tap sits ahead of valves, elbows, or filters.
+
+### Propagating uncertainty through the orifice equation
+
+To build a real error budget for a waterflow test, propagate each input's uncertainty through the incompressible orifice flow equation:[^incompressible]
+
+$$\dot{m} = C_d A \sqrt{2 \rho \Delta P}$$
+
+where $\dot{m} = \Delta m / \Delta t$ is the mass flow rate measured with your bucket and scale, $C_d$ is the [discharge coefficient](../glossary.qmd#d), $A$ is the geometric orifice area, $\rho$ is the water density, and $\Delta P = P_{\text{inlet}} - P_{\text{ambient}}$ is the pressure drop across the test article.
+
+[^incompressible]: This equation assumes steady, incompressible, single-phase flow - meaning no cavitation and no trapped air pockets in the feed lines.
+
+Two basic propagation rules cover almost every equation you will see on a test stand:
+
+1. **Sums and differences combine in absolute units.** Because $\Delta P = P_{\text{inlet}} - P_{\text{ambient}}$, its absolute uncertainty (in psi or pascals) is:
+   $$u_{\Delta P} = \sqrt{u_{P_{\text{inlet}}}^2 + u_{P_{\text{ambient}}}^2}$$
+   Notice why subtracting two large, nearly equal pressures is dangerous: the absolute errors add in quadrature while the nominal difference shrinks, blowing up the relative percentage error.
+
+2. **Products, quotients, and powers combine in relative (percent) units, weighted by their exponents.** Solving the orifice equation for $C_d A$ gives a pure product of powers:
+   $$C_d A = \dot{m}^{1} \, \rho^{-1/2} \, (\Delta P)^{-1/2} = (\Delta m)^{1} \, (\Delta t)^{-1} \, \rho^{-1/2} \, (\Delta P)^{-1/2}$$
+   Propagating each input's relative uncertainty simply multiplies each fractional error by the absolute value of its exponent:[^taylor-proof]
+   $$\frac{u_{C_d A}}{C_d A} = \sqrt{ \left(\frac{u_{\Delta m}}{\Delta m}\right)^2 + \left(\frac{u_{\Delta t}}{\Delta t}\right)^2 + \left(\frac{1}{2}\frac{u_{\rho}}{\rho}\right)^2 + \left(\frac{1}{2}\frac{u_{\Delta P}}{\Delta P}\right)^2 }$$
+
+[^taylor-proof]: This comes from first-order Taylor-series error propagation: for any function $y = f(x_1, x_2, \dots)$, $u_y = \sqrt{\sum_i \left(\frac{\partial f}{\partial x_i} u_{x_i}\right)^2}$. Whenever $f$ is a product of powers $y = c \, x_1^a x_2^b \cdots$, dividing both sides by $y$ drops the exponents straight out in front of each fractional uncertainty.
+
+If you also divide by $A = \frac{\pi}{4} d^2$ to solve for $C_d$ separately, the diameter error enters with an exponent of $2$:
+
+$$\frac{u_{C_d}}{C_d} = \sqrt{ \left(\frac{u_{C_d A}}{C_d A}\right)^2 + \left(2\frac{u_d}{d}\right)^2 }$$
+
+Those exponents give you immediate engineering intuition:
+
+- The $\frac{1}{2}$ on $\Delta P$ and $\rho$ helps you: a 10 percent error in $\Delta P$ only produces a 5 percent error in $C_d A$.
+- The $1$ on $\Delta m$ and $\Delta t$ means mass and timing errors pass straight through one-for-one.
+- The $2$ on orifice diameter $d$ hurts you: a 4 percent tolerance on a tiny drilled hole turns into an 8 percent error on $C_d$.
+
+Finally, combine your propagated instrument uncertainty $u_{\text{inst}}$ with your repeatability confidence interval $u_{\text{rep}}$ (evaluated at the same confidence level, typically 95 percent) to get the total reported uncertainty:[^gum-approx]
+
+$$u_{\text{total}} = \sqrt{u_{\text{inst}}^2 + u_{\text{rep}}^2}$$
+
+[^gum-approx]: Strictly speaking, the formal GUM procedure converts every input into a one-standard-deviation ('standard') uncertainty first - for example, dividing a datasheet's uniform $\pm a$ bounding tolerance by $\sqrt{3}$ - combines all standard uncertainties in root-sum-of-squares, and applies a coverage factor (such as $k \approx 2$ or an effective Welch–Satterthwaite $t$-factor) at the very end. Treating datasheet accuracy bounds as 95 percent intervals and combining them directly in root-sum-of-squares with a 95 percent repeatability interval is a mild, slightly conservative approximation that is completely reasonable for collegiate engineering - just don't mix a one-sigma repeatability band with a 95 percent instrument spec.
+
+## A worked example
+
+Let's plug realistic numbers into a three-orifice RP-1 igniter waterflow test (each orifice nominally 0.025 inches, or 0.635 millimeters, in diameter, for a combined area of $A = 0.950\text{ mm}^2 = 0.00147\text{ in}^2$). Suppose the true discharge coefficient is $C_d \approx 0.70$, giving $C_d A = 0.665\text{ mm}^2$ ($0.00103\text{ in}^2$).
+
+You flow room-temperature water ($\rho = 998 \pm 2\text{ kg/m}^3$) at a steady-state pressure drop of $\Delta P = 50.0\text{ psi}$ ($P_{\text{inlet}} = 64.7\text{ psia}$, $P_{\text{ambient}} = 14.7\text{ psia}$). That produces a mass flow rate of $17.45\text{ grams per second}$, so a 15.0-second catch puts $\Delta m = 261.7\text{ grams}$ of water in the bucket.
+
+Now pull the real numbers for the instrumentation and setup:
+
+- Inlet pressure transducer: a 500 psi full-scale sensor rated at $\pm 0.5\%$ full scale, giving $u_{P_{\text{inlet}}} = \pm 2.50\text{ psi}$.
+- Ambient pressure transducer: a 30 psi full-scale sensor rated at $\pm 0.5\%$ full scale, giving $u_{P_{\text{ambient}}} = \pm 0.15\text{ psi}$. Together, $u_{\Delta P} = \sqrt{2.50^2 + 0.15^2} = \pm 2.50\text{ psi}$ (5.01 percent of the 50.0 psi drop).
+- Scale and catch setup: a 1-gram scale plus a realistic allowance for wetting, splash, and dribble losses, giving $u_{\Delta m} = \pm 2.0\text{ grams}$ (0.76 percent).
+- Timing: $u_{\Delta t} = \pm 0.3\text{ seconds}$ on a 15.0-second catch (2.00 percent).
+
+Laying it out as an error budget table shows immediately where the uncertainty lives:
+
+| Quantity | Nominal value | Uncertainty | Relative uncertainty | Exponent | Contribution to $C_d A$ |
+| - | - | - | - | - | - |
+| Catch mass, $\Delta m$ | $261.7\text{ g}$ | $\pm 2.0\text{ g}$ | $0.76\%$ | $1$ | $0.76\%$ |
+| Catch time, $\Delta t$ | $15.0\text{ s}$ | $\pm 0.3\text{ s}$ | $2.00\%$ | $1$ | $2.00\%$ |
+| Pressure drop, $\Delta P$ | $50.0\text{ psi}$ | $\pm 2.50\text{ psi}$ | $5.01\%$ | $1/2$ | $2.50\%$ |
+| Water density, $\rho$ | $998\text{ kg/m}^3$ | $\pm 2\text{ kg/m}^3$ | $0.20\%$ | $1/2$ | $0.10\%$ |
+
+Combining those four instrument contributions in root-sum-of-squares gives:
+
+$$\frac{u_{\text{inst}}}{C_d A} = \sqrt{0.76^2 + 2.00^2 + 2.50^2 + 0.10^2} = 3.29\%$$
+
+Notice what happened compared to the naive '$\pm 0.7\%$' datasheet shortcut: the real instrument uncertainty is nearly five times larger, driven almost entirely by the oversized 500 psi inlet transducer and the short 15-second catch time.
+
+Now suppose you repeat that test five times ($N = 5$) and get very tight scatter, with a sample standard deviation of $s = 0.9\%$ of the mean. Using the 95 percent $t$-multiplier for four degrees of freedom ($t = 2.78$), your repeatability confidence interval is:
+
+$$\frac{u_{\text{rep}}}{C_d A} = 2.78 \times \frac{0.9\%}{\sqrt{5}} = 1.12\%$$
+
+Combine instrument uncertainty and repeatability in root-sum-of-squares:
+
+$$\frac{u_{\text{total}}}{C_d A} = \sqrt{3.29^2 + 1.12^2} = 3.48\% \implies C_d A = 0.665 \pm 0.023\text{ mm}^2 \;\; (0.00103 \pm 0.00004\text{ in}^2)$$
+
+Reporting only your $\pm 1.1\%$ repeatability would have understated your true uncertainty by a factor of three. Meanwhile, the oversized inlet transducer completely swamped the ambient sensor ($2.50$ versus $0.15$ psi), and water density contributed essentially nothing ($0.10\%$).
+
+If you also divide by the orifice area to extract $C_d$ separately, any shared hole-diameter bias gets doubled ($u_A / A = 2 u_d / d$).[^three-holes] For instance, a $\pm 0.001\text{-inch}$ diameter bias across those 0.025-inch holes ($u_d / d = 4.00\%$, so $u_A / A = 8.00\%$) immediately dominates the total:
+
+$$\frac{u_{C_d}}{C_d} = \sqrt{3.48^2 + 8.00^2} = 8.72\% \implies C_d = 0.70 \pm 0.06$$
+
+[^three-holes]: Writing $u_A / A = 2 u_d / d$ for a three-orifice manifold assumes all three holes share the same systematic diameter bias - which is typical when all three are cut with the same slightly oversize micro-drill. If each hole's diameter error were completely independent, the uncertainty in the total area would shrink by $1/\sqrt{3}$ (to about $4.6\%$ here instead of $8.0\%$).
+
+This error budget also tells you the cheapest way to tighten the measurement next time: swapping to a 100 psi inlet transducer and extending the catch from 15 seconds to 45 seconds cuts the $C_d A$ instrument uncertainty below 1.2 percent.[Notice you did not need a better thermometer or a fancier scale - the error budget pointed straight at the two terms that actually mattered.]{.aside}
+
+## Reporting uncertainty in test reports
+
+You do not need a 20-page metrology appendix to report uncertainty responsibly. Keep a few simple habits in mind whenever you present test data:
+
+- Never cite a 'ballpark' uncertainty that nobody actually calculated. Do the ten-minute error budget from real sensor datasheets so you know what your test rig can actually resolve.
+- Always state the analytical method behind both your measurement uncertainty and any statistical figures (standard deviation, standard error, or $t$-based confidence intervals).
+- Put error bars on every plot of experimental data, and state in the caption what those error bars represent (repeatability alone versus combined instrument and repeatability uncertainty, and at what confidence level).
+- Build the error budget *before* you test. Catching an oversized pressure transducer or an overly short catch duration in a spreadsheet before test day is free; discovering it after you have torn down the stand costs you a week.

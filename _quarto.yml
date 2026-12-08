@@ -12,7 +12,13 @@ book:
   subtitle: "A Handbook for Collegiate Propulsion Teams"
   chapters:
     - index.qmd
+    - part: notes\index.qmd
+      chapters:
+        - notes\design-reviews.qmd
+        - notes\systems-engineering.qmd
+        - notes\measurement-uncertainty.qmd
     - resources.qmd
+    - glossary.qmd
 
 format:
   html:

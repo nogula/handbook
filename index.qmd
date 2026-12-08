@@ -6,7 +6,9 @@ My goal with this website is to provide a handbook-like format to provide guidel
 
 In this handbook, I hope to provide advice to students who want to make something breath fire and not get their student organization shutdown (i.e., to build rocket engine systems safely and responsibly). In a way, I hope to provide a reference manual that I wish existed when I was a student.
 
+::: {#note-hard}
 It turns out that designing a rocket engine is not that difficult. Although there are no 'secret tricks' to shortcut through the analysis, there are well known and established procedures to go from clean sheet to a released design. The difficulty in this activity, instead, is in organizing a team, building infrastructure, and in the manufacturing and testing of engine systems themselves. At least, that is what takes all the money.
+:::
 
 Accordingly, this handbook not only provides recommendations on how to design an engine, but also tips on avoiding common pitfalls and guidelines for turning your drawings into something that will hurt your toe if you drop it.
 
@@ -14,7 +16,7 @@ The 'chapters' listed on the left are ordered in a sensible manner, but you can 
 
 ## This is a work in progress
 
-It will take me a while to write all my thoughts down and even longer to organize them into a coherent and useful resource. I am just getting started.
+It will take me a while to write all my thoughts down and even longer to organize them into a coherent and useful resource. I am just getting started. To that end, this 'handbook' is more of a collection of specific topics that I have received questions about. I am simply documenting them here for future reference.
 
 Initially, my focus is on the procedural and administrative matters concerning the designing of liquid rocket engines. This covers topics such as organizational structures, management, and administrative procedures, rather than equations and technical best practices. The reason for this is simple: you spend much of your undergraduate career learning about topics like the Navier-Stokes equations, but very little in the way of those administrative matters that are important in your professional career. Besides, plenty of [resources](#sec-resources) exist for the technical topics. 
 

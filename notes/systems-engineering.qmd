@@ -1,0 +1,132 @@
+# Systems engineering
+
+NASA defines 'systems engineering' as "a methodical, multi-disciplinary approach for the design, realization, technical management, operations, and retirement of a system."[^def] But it also defines systems engineering as "the art and science of developing an operable system capable of meeting requirements within often opposed constraints." Or even as "a methodology that supports the containment of life cycle cost of a system".
+
+[^def]: NASA Systems Engineering Handbook (NASA/SP-2016-6105 Rev 2), Section 2.0, *Fundamentals of Systems Engineering*: [https://www.nasa.gov/reference/2-0-fundamentals-of-systems-engineering/](https://www.nasa.gov/reference/2-0-fundamentals-of-systems-engineering/)
+
+NASA likes their jargon.
+
+The truth is that systems engineering means different things at different places. Some organizations adopt NASA's systems engineering handbook word-for-word. Others don't utilize enough of the best practices. There exist other frameworks for systems engineering used by the Department of Defense[^other-frameworks] and other large aerospace companies.
+
+[^other-frameworks]: For example, the International Council on Systems Engineering maintains its own handbook, and the Department of Defense publishes systems engineering guidance through its acquisition manuals and standards. The vocabulary shifts from agency to agency, though the underlying ideas are mostly the same.
+
+So, in reality, the answer to 'what is systems engineering?', much like the answer to many of our engineering questions is 'it depends.' The role that systems engineering plays in your project depends on who your customer is and what they want, as well as your organization's policies or even quality management system. For collegiate teams, where there is not even a notion of a capital-Q 'Quality Management System', the use of formal systems engineering practices can be (and possibly should be) quite limited.[If your university's rocket club actually maintains a certified quality management system, I am simultaneously impressed and concerned for your free time.]{.aside}
+
+But there has to be elements of systems engineering that are worthwhile, right? ...RIGHT??
+
+## How systems engineering can help you
+
+Yes. Certain elements of systems engineering are important to practice, even for collegiate teams, for several reasons:
+
+1. Even though you might not have a customer, per se, you still have stakeholders and an authority which can shut you down (i.e., your school administration).[^admin-stakeholders] Part of systems engineering is showing that your design can safely meet your stakeholders' requirements.
+2. You will encounter many principles of systems engineering in one form or another throughout your professional career, so it can be helpful to get a head start by familiarizing yourself with them in a more forgiving environment.
+3. Lastly, good systems engineering practices really can improve the quality and safety of your designs.
+
+[^admin-stakeholders]: Your faculty advisor and university safety officers rarely care how high your specific impulse is. They care about whether your pressure vessels are going to hurt someone and whether you have credible proof that they won't.
+
+Even for collegiate teams, basic systems engineering can provide consistency and procedures for designing, building, and testing your rocket engines. This is especially important when your membership fluctuates or when graduating seniors leave the team.[Institutional memory on a collegiate team has a half-life of roughly two semesters unless you write things down.]{.aside}
+
+Good systems engineering keeps engineers honest and enforces quality. Bad systems engineering prioritizes form over substance and wastes time. Just because NASA recommends a particular systems engineering concept does not mean you should blindly adopt it. Focus on what helps your team achieve your goals and throw out the distractions.
+
+### The essentials of systems engineering
+
+Ultimately, the goal of systems engineering is to help produce a system (such as a liquid rocket engine) which meets the required needs (i.e., system requirements) within the available cost, schedule, and other constraints. In a lot of ways, systems engineering blends the lines between engineering and project management, though, there are many aspects of project management which systems engineering doesn't provide.[^pm-overlap]
+
+[^pm-overlap]: Notice the overlap in the diagram below (NASA Systems Engineering Handbook, Figure 2.0-1). And yes, NASA could not resist stuffing acronyms into their own chart: 'PP&C' is Program Planning and Control, and 'CM/DM' is Configuration Management and Data Management.
+
+![Systems engineering in the context of overall project management. Source: NASA Systems Engineering Handbook, Figure 2.0-1.](images/nasa-se-context.jpg){#fig-se-context}
+
+Systems engineering, according to NASA, boils down to these three core pillars:[^se-engine-cite]
+
+1. Systems definition and architecture ('getting the right design')
+	- Requirements definition
+	- Interface management
+	- Trade studies
+2. Product realization ('getting the design right')
+	- Hierarchical integration
+	- Product verification
+	- Product validation
+3. Technical management (which loops between the first two aspects)
+	- Design reviews
+	- Change control
+	- Risk management
+
+[^se-engine-cite]: NASA organizes these three pillars into seventeen 'common technical processes' and groups them into what it calls the Systems Engineering Engine (Section 2.1, *The Common Technical Processes and the SE Engine*).
+
+### Systems definition
+
+Figuring out what kind of liquid rocket engine you need (or want) to build is basically the most important factor in determining likelihood of success of your project. Usually, the schedule and budget resources are allocated ahead of time and therefore the scope of the technical workload ahead of you has to fit within those constraints.
+
+You may want to design a cryogenic, staged combustion engine because it is a really exciting and challenging project to work on. But if your design never leaves PowerPoint or only exists on paper, then it isn't a very rewarding or impressive project.
+
+The act of defining your system forces you to reconcile your limited budget and the skill level of your team members. Like I said [before](../index.qmd#note-hard), designing the engine is not the hard part; actually building and testing it is. In my opinion, the act of building and testing is the more interesting part of rocket engines and also where you learn what really matters and what doesn't. So, any amount of time spent defining your system is time well spent.
+
+That leaves the question: *how do I define the system?*
+
+Before you jump into sizing a thrust chamber, keep in mind what NASA actually means by a 'system.'[^system-def] It is not just the shiny metal hardware sitting on a workbench. A rocket engine system includes the engine itself, the propellant feed system, the test stand, the control and data acquisition software, the operating procedures, and the people running the test. Defining an engine in a vacuum without thinking about the stand that holds it or the crew that has to load propellants into it is a reliable way to build something you cannot safely test.
+
+[^system-def]: NASA defines a system as "the combination of elements that function together to produce the capability required to meet a need. The elements include all hardware, software, equipment, facilities, personnel, processes, and procedures needed for this purpose." (Section 2.0)
+
+In NASA's framework, system definition works top-down. You start by capturing stakeholder expectations - figuring out who actually has a say in your project and what they expect out of it. For a collegiate team, your stakeholders are your team members, your faculty advisor, your school's environmental health and safety office, and possibly a competition organizer or sponsor. Write down what the engine is supposed to accomplish along with a basic concept of operations - a plain-English walkthrough of how a test day or flight unfolds, from hardware setup and propellant loading through firing and post-test safing.
+
+Next, translate those high-level expectations into concrete, verifiable technical requirements. Good requirements describe *what* the system must do rather than *how* to do it, and every requirement needs a clear way to prove you met it. "The engine shall be safe" is useless as a requirement. "The thrust chamber shall withstand a hydrostatic proof pressure of 1.5 times the maximum expected operating pressure without permanent deformation" is something you can actually design to and test.[Aerospace engineers obsess over the word 'shall' because contractually 'shall' means a mandatory requirement, whereas 'should' is merely a goal and 'will' is a statement of fact.]{.aside}
+
+Once you know what the engine has to do, decompose it into logical pieces - injector, chamber, nozzle, valves, feed system, avionics - and spell out how those pieces connect.[^interface-doc] Interface management is where collegiate projects love to break. Mechanical interfaces (bolt circles, fitting sizes, sealing surfaces), fluid interfaces (inlet pressures, mass flow rates, propellant temperatures), and electrical interfaces (valve voltages, sensor connectors) need to be agreed upon early and written down. If the injector lead changes a flange bolt pattern without telling the chamber lead, you don't have a rocket engine; you have two very expensive paperweights.
+
+[^interface-doc]: In industry, these boundaries live in a formal interface control document. For a student team, a single shared drawing or spreadsheet listing bolt patterns, tube fittings, pressures, and connector pinouts usually accomplishes the same thing.
+
+From there, run trade studies to converge on an actual design solution. There are always multiple ways to satisfy your requirements (ablative versus regeneratively cooled, pressure-fed versus pump-fed, nitrous oxide versus liquid oxygen). NASA calls this decision analysis, and the primary tool is the trade study - comparing realistic options against the figures of merit that actually matter to your team (cost, manufacturability, schedule, safety, performance) instead of picking whichever option sounds coolest.
+
+NASA also stresses an important point about cost effectiveness during system definition:[^cost-effectiveness] most of a project's cost and schedule are effectively locked in by these early architectural choices, long before you ever order raw stock. Changing your cooling approach on paper takes an afternoon; changing it after you have machined a chamber costs a semester.[The 500 to 1000 times multiplier in NASA's chart comes from full-scale flight programs, but the shape of the curve is just as real on a student budget: a twenty-dollar redesign in October becomes a scrapped semester in April.]{.aside}
+
+[^cost-effectiveness]: Section 2.5, *Cost Effectiveness Considerations*, notes that roughly 75 percent of a program's life-cycle cost is committed by the end of preliminary design, even though only about 15 percent of the budget has actually been spent.
+
+![Life-cycle cost committed versus cost expended over time, showing how rapidly the cost of changing design direction climbs after early concept and design phases. Source: NASA Systems Engineering Handbook, Figure 2.5-1 (adapted from the International Council on Systems Engineering).](images/nasa-se-cost-impacts.jpg){#fig-cost-impacts}
+
+### Product realization
+
+Once your design is defined on paper (and in drawings and models), you have to turn it into real hardware that works. Where system definition works top-down - breaking the overall mission into individual components - product realization works bottom-up, taking individual components and building them back up into a working engine.
+
+It begins with implementation: turning drawings into hardware and flowcharts into software. Whether you are machining an injector plate in the campus shop, sending a chamber out for additive manufacturing, or buying commercial off-the-shelf valves, implementation is about producing parts that actually match your design documentation rather than 'close enough' approximations.
+
+As parts come off the machines and out of shipping boxes, move through hierarchical integration. Do not bolt the engine, feed system, and test stand together for the first time the morning of hot fire and hope for the best. Integrate from the bottom up: assemble and leak-check subassemblies on the bench, mount the engine to the stand, check out your avionics and valve timing dry, and only then move on to propellant operations. Every layer of integration gives you a chance to catch fitment, wiring, and software bugs while they are still cheap and safe to fix.
+
+As you integrate, you have to prove the hardware actually works - and here NASA draws a sharp line between *verification* and *validation* because engineers confuse them constantly.[^vv-cite] Product verification proves that you *built the product right*: it checks whether the hardware complies with its written requirements and drawings. You can verify a requirement through inspection (measuring critical dimensions against a drawing), analysis (structural or thermal calculations), demonstration (cycling a valve on command), or testing (hydrostatic proof testing a chamber or water-flowing an injector to check its discharge coefficient and spray pattern).
+
+[^vv-cite]: Section 2.4, *Distinctions between Product Verification and Product Validation*. Verification ties back to your approved requirements and drawings; validation ties back to your concept of operations and stakeholder expectations.
+
+Product validation proves that you *built the right product*: it checks whether the integrated system actually satisfies your stakeholders' real-world needs in its intended operating environment.[An injector with every single orifice drilled to print passes verification, even if its spray pattern melts your chamber wall two seconds into hot fire.]{.aside} You can verify every single drawing dimension, leak rate, and proof pressure on your engine and still discover during hot fire that it chugs, fails to ignite reliably, or misses your thrust target. Hot-firing the integrated engine on the test stand is your real validation step.
+
+Finally, NASA calls the handoff to the next assembly or to operations 'product transition' (for example, moving a qualified engine from a static test stand onto a flight vehicle). Alongside that, NASA emphasizes human systems integration[^hsi-cite] - treating the humans who assemble, maintain, and operate the hardware as part of the system alongside the metal and software. If your test stand forces a student to reach across a pressurized line to crack a manual vent valve, or if your control panel has identical, poorly labeled switches that invite an operator mistake, that is a systems engineering failure just as much as an undersized bolt.
+
+[^hsi-cite]: Section 2.6, *Human Systems Integration (HSI) in the SE Process*, emphasizes that hardware, software, and humans must be engineered together rather than treating operators as an afterthought.
+
+### Technical management
+
+If system definition is 'getting the right design' and product realization is 'getting the design right,' then technical management is the glue that loops between the two and keeps the team aligned when reality inevitably disagrees with the original plan. This is where systems engineering overlaps most heavily with project management.
+
+NASA lists eight separate technical management processes,[^tm-eight] which is far too heavy to adopt word-for-word on a collegiate team. Stick to the handful that actually pay off.
+
+[^tm-eight]: NASA's full list in Section 2.1 (and expanded in Chapter 6 of the handbook) is: technical planning, requirements management, interface management, technical risk management, configuration management, technical data management, technical assessment, and decision analysis.
+
+First, build a rhythm of design reviews and technical assessment. Set up regular checkpoints to step back, present your work to people outside your immediate subteam, and catch mistakes before you commit money or shop time. I have a separate set of notes on [design reviews](design-reviews.qmd), so I won't rehash all of that here - just know that reviews are one of the highest-return habits your team can build. Between reviews, track a few key technical numbers (like estimated thrust, dry mass, chamber pressure, and feed system pressure drop) so you notice early when your margins start shrinking.
+
+Second, practice basic configuration management and change control. This sounds painfully corporate, but it prevents a classic collegiate disaster where nobody knows which revision of the drawing went to the machine shop or which version of the code is loaded on the test stand.[If your team's shared folder has a file named `injector_final_v2_ACTUALLY_FINAL_rev3.step`, you need configuration management.]{.aside} Configuration management just means keeping one clear source of truth for your requirements, drawings, schematics, and software. Change control means that once a design is baselined, you do not make undocumented 'quick tweaks' on the lathe without updating the drawing and letting everyone whose part mates to yours know.
+
+Third, take risk management seriously. Things will go wrong. Risk management is simply the habit of writing down what might go wrong, estimating how likely it is and how bad the consequences would be, and deciding what you are going to do about it before it happens.[^risk-matrix] For a rocket engine, risks cover technical failures (combustion instability, cryogenic seal leaks), schedule snags (a six-week lead time on a main valve right before finals), and safety hazards (overpressurizing a tank or an uncommanded valve opening). A short, living list of your top five to ten risks - reviewed weekly with an owner and a mitigation plan for each - beats a massive spreadsheet nobody ever opens.
+
+[^risk-matrix]: Aerospace teams usually plot risks on a five-by-five grid of likelihood versus consequence, color-coded green, yellow, and red. It is a decent visual aid, as long as you remember that arguing a square from yellow to green in a meeting does not actually reduce the physical hazard.
+
+Lastly, keep up with basic technical planning and data management. Write down your development plan and store your data somewhere that survives student turnover. Test logs, sensor calibrations, material certifications, piping diagrams, and cold-flow results should live in an organized shared repository, not on one graduating senior's personal laptop.
+
+## Final remarks on systems engineering
+
+NASA calls the whole framework above the 'systems engineering engine,' and two words they use to describe how it runs are worth remembering: *iterative* and *recursive*.[^iter-rec]
+
+[^iter-rec]: Sections 2.1 and 2.2 walk through how this engine repeats across each phase of a project lifecycle and at every level of the product hierarchy.
+
+It is iterative because you will never walk through system definition, product realization, and technical management once in a clean straight line. A cold-flow test will reveal an unexpected pressure drop, or a machining constraint will force a flange redesign, sending you back to update an interface or revisit a requirement. Looping back does not mean the process failed; that is the whole point of finding problems while they are still cheap to fix.
+
+It is recursive because the same basic loop applies at every level of the system - to the complete propulsion system, to the thrust chamber assembly, and all the way down to a custom valve or igniter.
+
+At the end of the day, scale the formality to your project. You are a collegiate propulsion team, not launching a flagship mission to Europa.[If your collegiate team *is* somehow launching a flagship mission to Europa, please disregard this advice and read all 297 pages of the NASA handbook.]{.aside} Use the parts of systems engineering that keep your team safe, prevent avoidable integration mistakes, and get your hardware to the test stand - and leave the rest of the paperwork in the handbook.
