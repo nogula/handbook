@@ -12,8 +12,6 @@ It turns out that designing a rocket engine is not that difficult. Although ther
 
 Accordingly, this handbook not only provides recommendations on how to design an engine, but also tips on avoiding common pitfalls and guidelines for turning your drawings into something that will hurt your toe if you drop it.
 
-The 'chapters' listed on the left are ordered in a sensible manner, but you can also use the search bar to find specific information.
-
 ## This is a work in progress
 
 It will take me a while to write all my thoughts down and even longer to organize them into a coherent and useful resource. I am just getting started. To that end, this 'handbook' is more of a collection of specific topics that I have received questions about. I am simply documenting them here for future reference.
